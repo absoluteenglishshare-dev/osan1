@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABSOLUTE 영어 | 오산고 1학년 1학기 1차 대비</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --blue: #1a56db;
+  --sky: #3b82f6;
+  --accent: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --white: #ffffff;
+  --gray1: #f8fafc;
+  --gray2: #e2e8f0;
+  --gray3: #94a3b8;
+  --card: #ffffff;
+  --shadow: 0 4px 24px rgba(10,22,40,0.10);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--gray1);
+  color: var(--navy);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top:0; z-index:100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+.subtitle { color: var(--gray3); font-size:0.72rem; font-weight:500; margin-top:1px; }
+
+/* ── TAB NAV ── */
+.tab-nav {
+  display: flex;
+  background: var(--white);
+  border-bottom: 2px solid var(--gray2);
+  position: sticky; top: 56px; z-index:90;
+}
+.tab-btn {
+  flex:1; padding: 14px 8px;
+  border:none; background:none; cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:0.85rem; font-weight:700;
+  color: var(--gray3);
+  border-bottom: 3px solid transparent;
+  margin-bottom:-2px;
+  transition: all 0.2s;
+}
+.tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+.tab-btn span { display:block; font-size:1.1rem; margin-bottom:2px; }
+
+/* ── SECTIONS ── */
+.section { display:none; padding: 20px 16px 100px; }
+.section.active { display:block; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+/* ── VOCAB SECTION ── */
+.section-title {
+  font-size:1rem; font-weight:900; color:var(--navy);
+  margin-bottom:14px; letter-spacing:-0.3px;
+}
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.unit-btn {
+  padding: 10px 4px;
+  border-radius: 10px;
+  border: 2px solid var(--gray2);
+  background: var(--white);
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:0.78rem; font-weight:700;
+  color: var(--gray3);
+  cursor:pointer; transition:all 0.18s;
+  text-align:center;
+}
+.unit-btn.selected {
+  border-color: var(--blue);
+  background: #eff6ff;
+  color: var(--blue);
+}
+.unit-btn .unit-count { font-size:0.65rem; font-weight:400; display:block; margin-top:1px; color:var(--gray3); }
+
+.start-quiz-btn {
+  width:100%; padding:15px;
+  background: var(--blue);
+  color: var(--white);
+  border:none; border-radius:12px;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:1rem; font-weight:700;
+  cursor:pointer; transition: background 0.2s;
+  margin-bottom:16px;
+}
+.start-quiz-btn:hover { background: #1d4ed8; }
+.start-quiz-btn:disabled { background:var(--gray2); color:var(--gray3); cursor:not-allowed; }
+
+/* ── FLASHCARD ── */
+#quiz-area { display:none; }
+.progress-bar-wrap {
+  background:var(--gray2); border-radius:999px; height:6px; margin-bottom:16px;
+}
+.progress-bar { height:6px; border-radius:999px; background:var(--blue); transition:width 0.3s; }
+.progress-text { font-size:0.75rem; color:var(--gray3); margin-bottom:8px; text-align:right; }
+
+.flashcard {
+  background: var(--navy);
+  border-radius: 20px;
+  min-height: 220px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:28px 24px;
+  margin-bottom:16px;
+  position:relative;
+  cursor:pointer;
+  box-shadow: 0 8px 32px rgba(10,22,40,0.18);
+  transition: transform 0.15s;
+  user-select:none;
+}
+.flashcard:active { transform:scale(0.98); }
+.card-type-badge {
+  position:absolute; top:14px; left:14px;
+  font-size:0.7rem; font-weight:700;
+  padding:3px 10px; border-radius:999px;
+  letter-spacing:0.5px;
+}
+.badge-syn { background:#d1fae5; color:#065f46; }
+.badge-ant { background:#fee2e2; color:#991b1b; }
+.badge-word { background:#dbeafe; color:#1e40af; }
+.badge-meaning { background:#fef3c7; color:#92400e; }
+
+.card-question {
+  font-size:1.4rem; font-weight:900;
+  color:var(--white); text-align:center;
+  line-height:1.4; word-break:keep-all;
+}
+.card-hint { font-size:0.75rem; color:var(--gray3); margin-top:8px; }
+.card-tap { font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:16px; }
+
+.options-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:10px; margin-bottom:16px;
+}
+.option-btn {
+  padding:14px 10px;
+  border-radius:12px;
+  border:2px solid var(--gray2);
+  background:var(--white);
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:0.85rem; font-weight:600;
+  color:var(--navy); cursor:pointer;
+  transition:all 0.15s; text-align:center;
+  line-height:1.3; word-break:keep-all;
+}
+.option-btn:active { transform:scale(0.97); }
+.option-btn.correct { background:#d1fae5; border-color:var(--green); color:#065f46; }
+.option-btn.wrong { background:#fee2e2; border-color:var(--red); color:#991b1b; }
+.option-btn:disabled { cursor:default; }
+
+.result-msg {
+  text-align:center; padding:12px;
+  border-radius:10px; margin-bottom:12px;
+  font-weight:700; font-size:0.9rem;
+}
+.result-msg.correct { background:#d1fae5; color:#065f46; }
+.result-msg.wrong { background:#fee2e2; color:#991b1b; }
+
+.nav-btns { display:flex; gap:10px; }
+.nav-btn {
+  flex:1; padding:13px;
+  border-radius:12px; border:none;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:0.9rem; font-weight:700;
+  cursor:pointer; transition:all 0.15s;
+}
+.btn-next { background:var(--blue); color:var(--white); }
+.btn-reset { background:var(--gray2); color:var(--navy); }
+
+.score-card {
+  text-align:center; padding:32px 20px;
+}
+.score-num { font-family:'Bebas Neue',sans-serif; font-size:4rem; color:var(--blue); line-height:1; }
+.score-label { font-size:0.85rem; color:var(--gray3); margin-bottom:16px; }
+.score-emoji { font-size:2.5rem; margin-bottom:8px; }
+
+/* ── GRAMMAR SECTION ── */
+.passage-box {
+  background:#f8fafc; border-left:4px solid var(--blue);
+  border-radius:0 12px 12px 0;
+  padding:16px; margin-bottom:16px;
+  font-size:0.88rem; line-height:1.8;
+  color:#1e293b;
+}
+.passage-box .underline { border-bottom:2px solid var(--navy); font-weight:700; cursor:pointer; }
+.passage-box .underline.selected { background:#fef3c7; border-bottom-color:var(--accent); }
+.passage-box .numbered {
+  display:inline-block;
+  font-weight:700;
+  color:var(--blue);
+}
+
+.q-label {
+  font-size:0.78rem; font-weight:700;
+  color:var(--blue); letter-spacing:1px;
+  text-transform:uppercase; margin-bottom:6px;
+}
+.q-text {
+  font-size:0.92rem; font-weight:700;
+  color:var(--navy); margin-bottom:14px;
+  line-height:1.5; word-break:keep-all;
+}
+
+.answer-input {
+  width:100%; padding:13px 14px;
+  border:2px solid var(--gray2);
+  border-radius:10px; font-size:0.9rem;
+  font-family:'Noto Sans KR',sans-serif;
+  outline:none; transition:border 0.2s;
+  margin-bottom:10px;
+}
+.answer-input:focus { border-color:var(--blue); }
+.answer-input.correct { border-color:var(--green); background:#f0fdf4; }
+.answer-input.wrong { border-color:var(--red); background:#fef2f2; }
+
+.check-btn {
+  width:100%; padding:13px;
+  background:var(--navy); color:var(--white);
+  border:none; border-radius:10px;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:0.9rem; font-weight:700;
+  cursor:pointer; transition:background 0.2s;
+  margin-bottom:10px;
+}
+.check-btn:hover { background:var(--blue); }
+
+.answer-reveal {
+  display:none; padding:12px 14px;
+  border-radius:10px; font-size:0.85rem;
+  font-weight:600; line-height:1.6;
+}
+.answer-reveal.show { display:block; }
+.answer-reveal.correct { background:#d1fae5; color:#065f46; }
+.answer-reveal.wrong { background:#fee2e2; color:#991b1b; }
+
+/* ── ORDER SECTION ── */
+.sentence-pieces {
+  display:flex; flex-wrap:wrap; gap:8px;
+  min-height:60px;
+  background:#f1f5f9; border-radius:12px;
+  padding:12px; margin-bottom:12px;
+  border:2px dashed var(--gray2);
+}
+.sentence-pieces.answer-zone {
+  background:#eff6ff;
+  border-color:var(--sky);
+  min-height:70px;
+}
+.piece {
+  padding:8px 13px;
+  background:var(--white);
+  border:2px solid var(--gray2);
+  border-radius:8px;
+  font-size:0.82rem; font-weight:600;
+  font-family:'DM Mono',monospace;
+  cursor:pointer; user-select:none;
+  transition:all 0.15s;
+  color:var(--navy);
+}
+.piece:hover { border-color:var(--blue); background:#eff6ff; }
+.piece.placed { background:#dbeafe; border-color:var(--blue); }
+
+.zone-label {
+  font-size:0.72rem; font-weight:700;
+  color:var(--gray3); margin-bottom:6px;
+  letter-spacing:0.5px;
+}
+
+/* ── FILL BLANK ── */
+.blank-passage {
+  font-size:0.9rem; line-height:2.0;
+  color:#1e293b; margin-bottom:16px;
+}
+.blank-input {
+  display:inline-block;
+  border:none; border-bottom:2px solid var(--blue);
+  background:transparent; font-size:0.9rem;
+  font-family:'Noto Sans KR',sans-serif;
+  width:110px; text-align:center;
+  outline:none; padding:0 4px;
+  color:var(--navy); font-weight:700;
+}
+.blank-input.correct { border-bottom-color:var(--green); color:var(--green); }
+.blank-input.wrong { border-bottom-color:var(--red); color:var(--red); }
+
+/* ── SCORE SUMMARY ── */
+.mini-score {
+  display:flex; gap:8px;
+  margin-bottom:16px;
+}
+.mini-score-item {
+  flex:1; text-align:center;
+  padding:12px 6px;
+  border-radius:10px;
+  background:var(--white);
+  box-shadow:var(--shadow);
+}
+.mini-score-item .val {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem; color:var(--blue);
+}
+.mini-score-item .lbl { font-size:0.68rem; color:var(--gray3); font-weight:600; }
+
+/* ── DIVIDER ── */
+.divider {
+  border:none; border-top:2px solid var(--gray2);
+  margin:20px 0;
+}
+
+/* ── TAG ── */
+.tag {
+  display:inline-block;
+  font-size:0.68rem; font-weight:700;
+  padding:2px 8px; border-radius:999px;
+  margin-right:6px; margin-bottom:4px;
+}
+.tag-blue { background:#dbeafe; color:#1e40af; }
+.tag-amber { background:#fef3c7; color:#92400e; }
+.tag-green { background:#d1fae5; color:#065f46; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:400px) {
+  .unit-grid { grid-template-columns: repeat(3,1fr); }
+  .card-question { font-size:1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">ABSOLUTE 영어</div>
+    <div class="subtitle">오산고 1학년 · 2026 1학기 1차 대비</div>
+  </div>
+  <div style="font-size:1.4rem;">📚</div>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('vocab')" id="tab-vocab">
+    <span>🔤</span>단어
+  </button>
+  <button class="tab-btn" onclick="showTab('grammar')" id="tab-grammar">
+    <span>✏️</span>어법
+  </button>
+  <button class="tab-btn" onclick="showTab('fill')" id="tab-fill">
+    <span>📝</span>빈칸
+  </button>
+  <button class="tab-btn" onclick="showTab('order')" id="tab-order">
+    <span>🔀</span>순서
+  </button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 1: 단어 퀴즈
+═══════════════════════════════════════════════ -->
+<div class="section active" id="sec-vocab">
+
+  <div class="card" id="unit-select-area">
+    <div class="section-title">📖 강 선택 (복수 선택 가능)</div>
+    <div class="unit-grid" id="unit-grid"></div>
+    <button class="start-quiz-btn" id="start-btn" onclick="startVocabQuiz()" disabled>
+      강을 선택하세요
+    </button>
+    <div style="font-size:0.75rem; color:var(--gray3); text-align:center;">
+      단어 ↔ 뜻 · <span style="color:#065f46;font-weight:700;">(유)</span> 유의어 · <span style="color:#991b1b;font-weight:700;">(반)</span> 반의어 섞어서 출제
+    </div>
+  </div>
+
+  <div id="quiz-area">
+    <div class="card">
+      <div class="progress-text" id="progress-text">0 / 0</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+      <div class="flashcard" id="flashcard">
+        <span class="card-type-badge" id="card-badge"></span>
+        <div class="card-question" id="card-question">Loading...</div>
+        <div class="card-hint" id="card-hint"></div>
+      </div>
+      <div id="result-msg-area"></div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="nav-btns">
+        <button class="nav-btn btn-reset" onclick="resetVocab()">← 강 선택</button>
+        <button class="nav-btn btn-next" id="next-btn" onclick="nextCard()" style="display:none">다음 →</button>
+      </div>
+    </div>
+    <div class="card score-card" id="score-area" style="display:none">
+      <div class="score-emoji" id="score-emoji">🎉</div>
+      <div class="score-num" id="score-num">0</div>
+      <div style="font-size:1rem;font-weight:700;margin-bottom:4px;" id="score-total"></div>
+      <div class="score-label" id="score-label"></div>
+      <button class="start-quiz-btn" onclick="restartVocab()" style="margin-top:16px;">
+        다시 풀기 🔄
+      </button>
+      <button class="nav-btn btn-reset" onclick="resetVocab()" style="margin-top:8px;">
+        강 다시 선택
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 2: 어법 문제
+═══════════════════════════════════════════════ -->
+<div class="section" id="sec-grammar">
+
+  <!-- 문제 1: 1강 1번 -->
+  <div class="card">
+    <div class="tag tag-blue">1강 1번</div><div class="tag tag-amber">어법 오류 수정</div>
+    <div class="q-label">Q1</div>
+    <div class="q-text">밑줄 친 ①~⑤ 중, <strong>어법상 틀린 것</strong>을 고르고 올바르게 고쳐 쓰시오.</div>
+    <div class="passage-box">
+      It was very kind of you <span class="underline numbered" data-num="①" onclick="selectUnderline(this,'g1')">① offer</span> to provide refreshments at this month's council meeting. Unfortunately, due to a conflict at the community center, we've had to reschedule the meeting for September 17. Your contributions to the meeting are always much <span class="underline numbered" data-num="②" onclick="selectUnderline(this,'g1')">② appreciate</span>, and I feel terrible for the change of date and <span class="underline numbered" data-num="③" onclick="selectUnderline(this,'g1')">③ inconvenience</span> we've caused you. If you'd still like to provide refreshments, I understand <span class="underline numbered" data-num="④" onclick="selectUnderline(this,'g1')">④ completely</span> and will be <span class="underline numbered" data-num="⑤" onclick="selectUnderline(this,'g1')">⑤ happy</span> to call on another neighbor.
+    </div>
+    <div class="q-text" style="font-size:0.82rem; color:var(--gray3);">① 선택 후 올바른 형태를 입력하세요.</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;" id="g1-choices">
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g1','①')">①</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g1','②')">②</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g1','③')">③</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g1','④')">④</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g1','⑤')">⑤</button>
+    </div>
+    <input type="text" class="answer-input" id="g1-input" placeholder="올바른 형태를 입력하세요 (예: to offer)" />
+    <button class="check-btn" onclick="checkGrammar('g1','②','appreciated')">확인하기</button>
+    <div class="answer-reveal" id="g1-reveal"></div>
+  </div>
+
+  <!-- 문제 2: 1강 3번 -->
+  <div class="card">
+    <div class="tag tag-blue">1강 3번</div><div class="tag tag-amber">어법 오류 수정</div>
+    <div class="q-label">Q2</div>
+    <div class="q-text">밑줄 친 ①~⑤ 중, <strong>어법상 틀린 것</strong>을 고르고 올바르게 고쳐 쓰시오.</div>
+    <div class="passage-box">
+      I've recently been informed <span class="underline numbered" data-num="①" onclick="selectUnderline(this,'g2')">① that</span> you are proposing a plan to renovate our city's great historic landmark. Your proposed plan to increase the theater's seating capacity may be <span class="underline numbered" data-num="②" onclick="selectUnderline(this,'g2')">② financially</span> sound. But everything I've heard leads me to believe that such a renovation would destroy the theater's architecture. With that in mind, I urge you to reconsider this renovation plan and <span class="underline numbered" data-num="③" onclick="selectUnderline(this,'g2')">③ exploring</span> alternatives that will preserve the character of the Silverlight Theater while <span class="underline numbered" data-num="④" onclick="selectUnderline(this,'g2')">④ securing</span> its financial stability. I strongly believe that we should not sacrifice the beauty and history of our city for <span class="underline numbered" data-num="⑤" onclick="selectUnderline(this,'g2')">⑤ short-sighted</span> financial gain.
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;" id="g2-choices">
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g2','①')">①</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g2','②')">②</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g2','③')">③</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g2','④')">④</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g2','⑤')">⑤</button>
+    </div>
+    <input type="text" class="answer-input" id="g2-input" placeholder="올바른 형태를 입력하세요 (예: explore)" />
+    <button class="check-btn" onclick="checkGrammar('g2','③','explore')">확인하기</button>
+    <div class="answer-reveal" id="g2-reveal"></div>
+  </div>
+
+  <!-- 문제 3: 3강 1번 -->
+  <div class="card">
+    <div class="tag tag-blue">3강 1번</div><div class="tag tag-amber">어법 오류 수정</div>
+    <div class="q-label">Q3</div>
+    <div class="q-text">밑줄 친 (A), (B)의 괄호 안에서 <strong>어법에 맞는 표현</strong>을 골라 쓰시오.</div>
+    <div class="passage-box">
+      The expert myth is the belief that the more you know, the more creative you become. The rationale is that in order to be truly creative, one must master a field or a domain. Creativity often requires some level of expertise, but expertise and creativity are nonetheless very different things. Research into the lives of creative people shows that in some cases "expertise can actually <strong>(A) [cultivate / hinder]</strong> creative ability of individuals." As expertise grows, creativity sometimes diminishes. Sometimes the best insights come from those outside a particular field. There is good reason for this. When we are too heavily invested in a task, we may tend to <strong>(B) [overlook / consider]</strong> the obvious.
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div>
+        <div class="zone-label">(A)</div>
+        <input type="text" class="answer-input" id="g3a-input" placeholder="cultivate 또는 hinder" style="margin-bottom:0;" />
+      </div>
+      <div>
+        <div class="zone-label">(B)</div>
+        <input type="text" class="answer-input" id="g3b-input" placeholder="overlook 또는 consider" style="margin-bottom:0;" />
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkGrammar3()">확인하기</button>
+    <div class="answer-reveal" id="g3-reveal"></div>
+  </div>
+
+  <!-- 문제 4: 7강 1번 -->
+  <div class="card">
+    <div class="tag tag-blue">7강 1번</div><div class="tag tag-amber">어법 오류 수정</div>
+    <div class="q-label">Q4</div>
+    <div class="q-text">밑줄 친 (A), (B), (C)의 괄호 안에서 <strong>어법에 맞는 표현</strong>을 골라 쓰시오.</div>
+    <div class="passage-box">
+      Bessie Blount Griffin was born in Virginia in 1914. One influential experience at school for Bessie was learning to write. Bessie favored her left hand, but teachers used to <strong>(A) [force / forcing]</strong> students to write with their right hands. She took this as a challenge and learned to write with her right hand while maintaining her left-handed abilities. Bessie studied nursing, <strong>(B) [which / what]</strong> sparked a passion for physical therapy. She then became certified in physical therapy. She created a neck frame for patients who needed support when <strong>(C) [held / holding]</strong> a bowl or cup close to their faces.
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+      <div>
+        <div class="zone-label">(A)</div>
+        <input type="text" class="answer-input" id="g4a-input" placeholder="force/forcing" style="margin-bottom:0;font-size:0.8rem;" />
+      </div>
+      <div>
+        <div class="zone-label">(B)</div>
+        <input type="text" class="answer-input" id="g4b-input" placeholder="which/what" style="margin-bottom:0;font-size:0.8rem;" />
+      </div>
+      <div>
+        <div class="zone-label">(C)</div>
+        <input type="text" class="answer-input" id="g4c-input" placeholder="held/holding" style="margin-bottom:0;font-size:0.8rem;" />
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkGrammar4()">확인하기</button>
+    <div class="answer-reveal" id="g4-reveal"></div>
+  </div>
+
+  <!-- 문제 5: 8강 1번 -->
+  <div class="card">
+    <div class="tag tag-blue">8강 1번</div><div class="tag tag-amber">어법 오류 수정</div>
+    <div class="q-label">Q5</div>
+    <div class="q-text">밑줄 친 ①~⑤ 중, <strong>어법상 틀린 것</strong>을 고르고 올바르게 고쳐 쓰시오.</div>
+    <div class="passage-box">
+      Many of the ancient urban centers obtained their food supply from intensive irrigated agriculture in the region <span class="underline numbered" data-num="①">① where</span> they were located, and it is usually suggested that this is because labor productivity is particularly high with irrigated agriculture. It seems more relevant to point out <span class="underline numbered" data-num="②">② that</span> this type of primitive subsistence system has a particularly high output per unit of land. The high demand for labor per unit of land and the high output per unit of land <span class="underline numbered" data-num="③">③ making</span> it necessary and possible for a large number of families to live within a small area. Therefore, even if the surplus per family is small, the total surplus <span class="underline numbered" data-num="④">④ available</span> within a fairly small distance from the town will be large. In addition, the irrigation canals, or the river <span class="underline numbered" data-num="⑤">⑤ used</span> for irrigation, can be used for boat transport of food to the town.
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;" id="g5-choices">
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g5','①')">①</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g5','②')">②</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g5','③')">③</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g5','④')">④</button>
+      <button class="option-btn" style="flex:none;padding:10px 16px;" onclick="selectGChoice('g5','⑤')">⑤</button>
+    </div>
+    <input type="text" class="answer-input" id="g5-input" placeholder="올바른 형태를 입력하세요 (예: made)" />
+    <button class="check-btn" onclick="checkGrammar('g5','③','made')">확인하기</button>
+    <div class="answer-reveal" id="g5-reveal"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 3: 빈칸 완성
+═══════════════════════════════════════════════ -->
+<div class="section" id="sec-fill">
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="tag tag-green">2강 1번</div><div class="tag tag-amber">요약문 빈칸</div>
+    <div class="q-label">Q1</div>
+    <div class="q-text">다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것을 쓰시오.</div>
+    <div class="passage-box" style="font-size:0.82rem;">
+      With great care, Robert arranged his instruments. His heart was pounding as he observed the morning shadows gradually descending the mountain. Each adjustment was made thoughtfully, every piece of equipment placed just so, all in anticipation of the cave's hidden entrance being unveiled. And then, it happened — a subtle flash of light, fleeting yet significant. In that brief moment, Robert captured the crucial data. Memories of his grandfather's captivating tales flooded his mind, filling him with a profound sense of connection and joy. Reflecting on the journey that had led him here, he uttered a single word into the crisp mountain air — 'Fantastic!'
+    </div>
+    <div class="blank-passage">
+      Robert's long-awaited moment of <input type="text" class="blank-input" id="f1a" placeholder="(A)" /> brought him not only scientific success but also a <input type="text" class="blank-input" id="f1b" placeholder="(B)" /> sense of joy and connection.
+    </div>
+    <button class="check-btn" onclick="checkFill('f1a','discovery','f1b','profound')">확인하기</button>
+    <div class="answer-reveal" id="f1-reveal"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="tag tag-green">3강 3번</div><div class="tag tag-amber">요약문 빈칸</div>
+    <div class="q-label">Q2</div>
+    <div class="q-text">다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것을 쓰시오.</div>
+    <div class="passage-box" style="font-size:0.82rem;">
+      We don't choose our earliest habits, we imitate them. We follow the script handed down by our friends and family, our church or school, our local community and society at large. Each of these cultures and groups comes with its own set of expectations and standards — when and whether to get married, how many children to have, which holidays to celebrate, how much money to spend on your child's birthday party. In many ways, these social norms are the invisible rules that guide your behavior each day. You're always keeping them in mind, even if they are not at the top of your mind. Often, you follow the habits of your culture without thinking, without questioning, and sometimes without remembering.
+    </div>
+    <div class="blank-passage">
+      The <input type="text" class="blank-input" id="f2a" placeholder="(A)" style="width:90px;"/> norms and customs of a culture serve as <input type="text" class="blank-input" id="f2b" placeholder="(B)" style="width:90px;"/> rules that unconsciously shape our everyday habits and behaviors.
+    </div>
+    <button class="check-btn" onclick="checkFill('f2a','social','f2b','invisible')">확인하기</button>
+    <div class="answer-reveal" id="f2-reveal"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="tag tag-green">8강 3번</div><div class="tag tag-amber">빈칸 추론</div>
+    <div class="q-label">Q3</div>
+    <div class="q-text">다음 글의 빈칸에 들어갈 말로 가장 적절한 것을 본문에서 찾아 쓰시오.</div>
+    <div class="passage-box" style="font-size:0.82rem;">
+      Not all innovations that improve human living standards show up in revenue and profits. Some instead accrue directly to consumers. Many of the product improvements brought about by technology have the paradoxical effect of reducing industry revenue. Suppose people used to pay $1 to download a song. Then some change comes along so that people can listen to the song while paying only a quarter of what they used to pay. Even if the number of people buying a song doubles with the lower price, revenue will still fall by 50 percent. But people, by which we mean society as a whole, will be much better off. The point is that revenue reduction is not by itself evidence that society is worse off.
+    </div>
+    <div class="blank-passage">
+      Technological innovations may <strong>decrease</strong> industry <input type="text" class="blank-input" id="f3a" placeholder="빈칸" style="width:90px;"/> but can still provide <strong>benefit</strong> to society as a whole by improving the living <input type="text" class="blank-input" id="f3b" placeholder="빈칸" style="width:90px;"/> of individual consumers.
+    </div>
+    <button class="check-btn" onclick="checkFill('f3a','revenue','f3b','standards')">확인하기</button>
+    <div class="answer-reveal" id="f3-reveal"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card">
+    <div class="tag tag-green">7강 3번</div><div class="tag tag-amber">빈칸 추론</div>
+    <div class="q-label">Q4</div>
+    <div class="q-text">다음 글의 빈칸에 들어갈 말로 가장 적절한 것을 골라 쓰시오. <span style="color:var(--gray3);font-size:0.78rem;">[establish / encourage / distract / found / hire]</span></div>
+    <div class="passage-box" style="font-size:0.82rem;">
+      Florence Bascom was born in 1862. Bascom was raised by parents who strongly ________ (A) their daughter to pursue an education. She graduated with a doctor's degree in geology in 1893. Even though she was the second woman in the U.S. to earn a doctor's degree in geology, Bascom was a first for women in geology in almost every aspect of her geological career. She ________ (B) the first geology department at Bryn Mawr College. Additionally, Bascom was the first woman geologist ________ (C) by the U.S. Geological Survey and worked there until 1936.
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+      <div><div class="zone-label">(A)</div><input type="text" class="answer-input" id="f4a" placeholder="동사" style="margin-bottom:0;font-size:0.82rem;"/></div>
+      <div><div class="zone-label">(B)</div><input type="text" class="answer-input" id="f4b" placeholder="동사" style="margin-bottom:0;font-size:0.82rem;"/></div>
+      <div><div class="zone-label">(C)</div><input type="text" class="answer-input" id="f4c" placeholder="과거분사" style="margin-bottom:0;font-size:0.82rem;"/></div>
+    </div>
+    <button class="check-btn" onclick="checkFill4()">확인하기</button>
+    <div class="answer-reveal" id="f4-reveal"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 4: 문장 순서 배열
+═══════════════════════════════════════════════ -->
+<div class="section" id="sec-order">
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="tag tag-blue">2강 3번</div><div class="tag tag-amber">문장 순서</div>
+    <div class="q-label">Q1</div>
+    <div class="q-text">다음 주어진 문장에 이어질 글의 순서로 가장 적절한 것을 배열하시오.</div>
+    <div class="passage-box" style="margin-bottom:10px;">
+      <strong>[주어진 문장]</strong><br>
+      More than a thousand people showed up at the field to cheer for the hometown high school football team.
+    </div>
+    <div class="zone-label">▼ 아래 문장 카드를 탭하여 순서대로 배열하세요</div>
+    <div class="sentence-pieces" id="o1-pool">
+      <div class="piece" data-id="A" onclick="movePiece('o1','A',this)">(A) Everyone was cheering: the crowd waving flags, the cheerleaders, the band playing loud music, the players, and even me!</div>
+      <div class="piece" data-id="B" onclick="movePiece('o1','B',this)">(B) The cheerleaders looked up in delighted surprise. For the first time, they were hearing something come back from the stands — a huge cheer!</div>
+      <div class="piece" data-id="C" onclick="movePiece('o1','C',this)">(C) There was a long line at the ticket booth that stretched down the street. The delicious smell of popcorn and hot dogs was everywhere.</div>
+    </div>
+    <div class="zone-label" style="margin-top:10px;">✅ 선택한 순서</div>
+    <div class="sentence-pieces answer-zone" id="o1-answer"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="nav-btn btn-reset" style="flex:none;padding:10px 16px;font-size:0.82rem;" onclick="resetOrder('o1')">초기화</button>
+      <button class="check-btn" style="margin-bottom:0;" onclick="checkOrder('o1',['C','A','B'])">확인하기</button>
+    </div>
+    <div class="answer-reveal" id="o1-reveal"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="tag tag-blue">10강 3번</div><div class="tag tag-amber">문장 순서</div>
+    <div class="q-label">Q2</div>
+    <div class="q-text">다음 주어진 문장에 이어질 글의 순서로 가장 적절한 것을 배열하시오.</div>
+    <div class="passage-box" style="margin-bottom:10px;">
+      <strong>[주어진 문장]</strong><br>
+      At one end of the spectrum of transformations was the forest gardening practiced by the peoples of New Guinea and Amazonia that mimicked natural growth and left minimal traces on the land.
+    </div>
+    <div class="sentence-pieces" id="o2-pool">
+      <div class="piece" data-id="A" onclick="movePiece('o2','A',this)">(A) Biologically speaking, these species suddenly became very successful. So did other, unwanted species — crops attracted rats, mice, sparrows, and roaches.</div>
+      <div class="piece" data-id="B" onclick="movePiece('o2','B',this)">(B) At the other end was monoculture: cultivating only one species of plant or raising only one species of animal.</div>
+      <div class="piece" data-id="C" onclick="movePiece('o2','C',this)">(C) The beginnings of monoculture can be seen in the wheat fields of the Middle East, the rice paddies of China, and the herds of sheep and goats on the Eurasian steppe.</div>
+    </div>
+    <div class="zone-label" style="margin-top:10px;">✅ 선택한 순서</div>
+    <div class="sentence-pieces answer-zone" id="o2-answer"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="nav-btn btn-reset" style="flex:none;padding:10px 16px;font-size:0.82rem;" onclick="resetOrder('o2')">초기화</button>
+      <button class="check-btn" style="margin-bottom:0;" onclick="checkOrder('o2',['B','C','A'])">확인하기</button>
+    </div>
+    <div class="answer-reveal" id="o2-reveal"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="tag tag-blue">7강 3번</div><div class="tag tag-amber">문장 순서</div>
+    <div class="q-label">Q3</div>
+    <div class="q-text">다음 주어진 문장에 이어질 글의 순서로 가장 적절한 것을 배열하시오.</div>
+    <div class="passage-box" style="margin-bottom:10px;">
+      <strong>[주어진 문장]</strong><br>
+      Florence Bascom was born in 1862, the youngest of five children.
+    </div>
+    <div class="sentence-pieces" id="o3-pool">
+      <div class="piece" data-id="A" onclick="movePiece('o3','A',this)">(A) She founded the first geology department at Bryn Mawr College, which she taught for 33 years. Additionally, Bascom was the first woman geologist hired by the U.S. Geological Survey.</div>
+      <div class="piece" data-id="B" onclick="movePiece('o3','B',this)">(B) Bascom was raised by parents who strongly encouraged their daughter to pursue an education. She entered the University of Wisconsin at the age of 15 and earned two bachelor's degrees and a master's degree.</div>
+      <div class="piece" data-id="C" onclick="movePiece('o3','C',this)">(C) Bascom continued her graduate studies at Johns Hopkins University, but was required to sit behind a screen during classes so she did not distract the male students. She graduated with a doctor's degree in geology in 1893.</div>
+    </div>
+    <div class="zone-label" style="margin-top:10px;">✅ 선택한 순서</div>
+    <div class="sentence-pieces answer-zone" id="o3-answer"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="nav-btn btn-reset" style="flex:none;padding:10px 16px;font-size:0.82rem;" onclick="resetOrder('o3')">초기화</button>
+      <button class="check-btn" style="margin-bottom:0;" onclick="checkOrder('o3',['B','C','A'])">확인하기</button>
+    </div>
+    <div class="answer-reveal" id="o3-reveal"></div>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════
+// DATA: 단어 목록
+// ══════════════════════════════════
+const VOCAB = {
+  "1강1번": [
+    {w:"refreshment",m:"다과, 간식",syn:"",ant:""},
+    {w:"council",m:"협의회, 의회",syn:"",ant:""},
+    {w:"unfortunately",m:"안타깝게도",syn:"regrettably, unluckily",ant:"fortunately, luckily"},
+    {w:"conflict",m:"충돌, 갈등",syn:"disagreement, argument",ant:"agreement, harmony"},
+    {w:"reschedule",m:"일정을 변경하다",syn:"",ant:""},
+    {w:"sincere",m:"진심 어린",syn:"genuine, heartfelt, earnest",ant:"hypocritical, insincere"},
+    {w:"apology",m:"사과",syn:"excuse",ant:""},
+    {w:"cancellation",m:"취소",syn:"annulment",ant:"enforcement"},
+    {w:"contribution",m:"기여, 공헌",syn:"",ant:"hindrance, impediment"},
+    {w:"appreciate",m:"감사하다",syn:"",ant:"depreciate"},
+    {w:"inconvenience",m:"불편",syn:"discomfort, discommodity",ant:"convenience, comfort"},
+    {w:"completely",m:"완전히, 전적히",syn:"entirely, fully",ant:"partially, partly"},
+  ],
+  "1강3번": [
+    {w:"mayor",m:"시장",syn:"",ant:""},
+    {w:"inform",m:"알리다, 공지하다",syn:"notify",ant:"conceal"},
+    {w:"renovate",m:"개조하다, 보수하다",syn:"",ant:"destroy"},
+    {w:"landmark",m:"명소, 유적",syn:"",ant:""},
+    {w:"urge",m:"촉구하다",syn:"encourage, press, drive",ant:"discourage, forbid"},
+    {w:"reconsider",m:"재고하다",syn:"rethink about",ant:"ignore"},
+    {w:"alternative",m:"대안",syn:"",ant:""},
+    {w:"character",m:"특색, 특성",syn:"feature",ant:"commonplaceness"},
+    {w:"secure",m:"획득하다",syn:"obtain, gain",ant:"lose"},
+    {w:"stability",m:"안정",syn:"stabilization",ant:"instability, unstableness"},
+    {w:"short-sighted",m:"근시안적인",syn:"near-sighted, imprudent",ant:"long-sighted, prudent"},
+  ],
+  "2강1번": [
+    {w:"arrange",m:"정돈하다, 배열하다",syn:"organize",ant:"derange, disarrange"},
+    {w:"anticipation",m:"기대, 예상",syn:"expectation, expectancy",ant:"doubt"},
+    {w:"unveil",m:"드러내다",syn:"reveal, uncover, disclose",ant:"conceal, hide, veil"},
+    {w:"subtle",m:"미묘한",syn:"delicate",ant:"obvious"},
+    {w:"significant",m:"아주 큰, 상당한",syn:"large, important, substantial",ant:"small, unimportant"},
+    {w:"crucial",m:"결정적인",syn:"critical, vital, decisive",ant:"unimportant, trivial"},
+    {w:"triumph",m:"승리",syn:"victory",ant:"failure, defeat"},
+    {w:"captivating",m:"매혹적인",syn:"charming, enchanting, fascinating",ant:"boring, unattractive"},
+    {w:"profound",m:"깊은, 심오한",syn:"deep, significant",ant:"shallow, slight"},
+    {w:"reflect on",m:"~을 되돌아보다",syn:"ponder, consider, meditate on",ant:"disregard, neglect"},
+    {w:"fleeting",m:"순간적인, 한순간의",syn:"",ant:""},
+    {w:"surge",m:"(감정의) 고조",syn:"upsurge",ant:"decline"},
+  ],
+  "2강3번": [
+    {w:"cheer",m:"응원하다, 갈채하다",syn:"",ant:"dishearten"},
+    {w:"run out of",m:"~이 다 나다",syn:"exhaust, deplete",ant:"have a great deal of"},
+    {w:"run",m:"운영하다",syn:"manage, operate",ant:"close, discontinue"},
+    {w:"delighted",m:"아주 즐거운",syn:"happy, pleased, glad, overjoyed",ant:"sad, sorrowful, depressed"},
+    {w:"bleachers",m:"노천 관람석",syn:"",ant:""},
+    {w:"cartwheel",m:"옆으로 재주넘기",syn:"",ant:""},
+  ],
+  "3강1번": [
+    {w:"myth",m:"신화, 근거 없는 믿음",syn:"",ant:"fact"},
+    {w:"rationale",m:"근거, 이유",syn:"",ant:""},
+    {w:"master",m:"숙달하다",syn:"perfect oneself in, attain proficiency in",ant:"be unfamiliar with, be bad at"},
+    {w:"expertise",m:"전문성",syn:"professionalism, professionality",ant:"amateurishness"},
+    {w:"nonetheless",m:"그래도, 그럼에도 불구하고",syn:"",ant:""},
+    {w:"diminish",m:"줄어들다, 약해지다",syn:"decrease, weaken",ant:"increase, improve"},
+    {w:"insight",m:"통찰(력)",syn:"",ant:""},
+    {w:"overlook",m:"간과하다",syn:"disregard, neglect",ant:"consider, pay attention to"},
+  ],
+  "3강3번": [
+    {w:"hand down",m:"~을 물려주다",syn:"pass on, give",ant:"receive"},
+    {w:"at large",m:"전반적인, 전체적인",syn:"generally, widely, on the whole",ant:"partially, in part"},
+    {w:"invisible",m:"눈에 보이지 않는",syn:"unseen",ant:"visible"},
+    {w:"keep in mind",m:"~을 마음속에 두다",syn:"bear in mind",ant:"overlook, disregard"},
+    {w:"custom",m:"관습",syn:"",ant:""},
+    {w:"practice",m:"관행",syn:"",ant:""},
+    {w:"sweep along",m:"~의 정신을 온통 빼앗다",syn:"",ant:""},
+    {w:"norm",m:"규범",syn:"",ant:""},
+    {w:"expectation",m:"기대",syn:"",ant:""},
+  ],
+  "7강1번": [
+    {w:"influential",m:"영향을 주는",syn:"dominant, important",ant:"unimportant, insignificant"},
+    {w:"favor",m:"선호하다",syn:"prefer, like",ant:"hate, dislike"},
+    {w:"maintain",m:"유지하다",syn:"keep, hold, sustain",ant:"abandon, deny, discontinue"},
+    {w:"spark",m:"촉발하다, 야기하다",syn:"trigger",ant:"cease, halt"},
+    {w:"passion",m:"열정",syn:"enthusiasm",ant:"indifference, apathy"},
+    {w:"come in handy",m:"도움이 되다, 쓸모 있다",syn:"be helpful, be of use",ant:"be useless, be worthless"},
+    {w:"certify",m:"자격증을 교부하다, 증명하다",syn:"",ant:""},
+  ],
+  "7강3번": [
+    {w:"raise",m:"양육하다",syn:"rear, bring up, nurture",ant:"abandon"},
+    {w:"encourage",m:"권장하다, 격려하다",syn:"promote, stimulate",ant:"discourage, forbid"},
+    {w:"distract",m:"집중을 방해하다",syn:"disturb, interrupt",ant:"help"},
+    {w:"found",m:"설립하다",syn:"establish, set up",ant:"end, close"},
+    {w:"hire",m:"고용하다",syn:"recruit",ant:"fire, dismiss"},
+    {w:"additionally",m:"게다가",syn:"",ant:""},
+  ],
+  "8강1번": [
+    {w:"urban",m:"도시의",syn:"",ant:"rural"},
+    {w:"obtain",m:"얻다, 획득하다",syn:"secure, gain",ant:"lose"},
+    {w:"intensive",m:"집약적인, 집중적인",syn:"concentrated, intense",ant:"moderate, weak"},
+    {w:"relevant",m:"적절한, 타당한",syn:"appropriate",ant:"irrelevant, inappropriate"},
+    {w:"primitive",m:"원시적인, 원시의",syn:"primeval",ant:"modern"},
+    {w:"output",m:"생산(량), 산출(량)",syn:"production, yield",ant:"input, intake"},
+    {w:"surplus",m:"잉여(물), 나머지",syn:"remainder, superfluity",ant:"lack, scarcity"},
+    {w:"available",m:"이용 가능한",syn:"accessible",ant:"unavailable, inaccessible"},
+    {w:"transport",m:"수송, 운반",syn:"",ant:""},
+    {w:"subsistence",m:"생존",syn:"survival",ant:"extinction"},
+  ],
+  "8강3번": [
+    {w:"innovation",m:"혁신, 획기적인 것",syn:"",ant:""},
+    {w:"bring about",m:"~을 초래하다",syn:"cause",ant:"ruin, prevent"},
+    {w:"paradoxical",m:"역설의",syn:"",ant:""},
+    {w:"come along",m:"생기다, 나타나다",syn:"appear, emerge",ant:"disappear"},
+    {w:"purchase",m:"구매하다",syn:"buy",ant:"sell"},
+    {w:"be better off",m:"(행복이나 처지가) 더 낫다",syn:"",ant:"be worse"},
+    {w:"revenue",m:"수입",syn:"income",ant:"expenditure"},
+  ],
+};
+
+const UNIT_LABELS = Object.keys(VOCAB);
+
+// ══════════════════════════════════
+// TAB SWITCH
+// ══════════════════════════════════
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// ══════════════════════════════════
+// VOCAB QUIZ
+// ══════════════════════════════════
+let selectedUnits = [];
+let quizCards = [];
+let currentIdx = 0;
+let correctCount = 0;
+let answered = false;
+
+// Build unit buttons
+const unitGrid = document.getElementById('unit-grid');
+UNIT_LABELS.forEach(u => {
+  const btn = document.createElement('button');
+  btn.className = 'unit-btn';
+  btn.innerHTML = u + `<span class="unit-count">${VOCAB[u].length}개</span>`;
+  btn.onclick = () => toggleUnit(u, btn);
+  unitGrid.appendChild(btn);
+});
+
+function toggleUnit(u, btn) {
+  const idx = selectedUnits.indexOf(u);
+  if(idx === -1) { selectedUnits.push(u); btn.classList.add('selected'); }
+  else { selectedUnits.splice(idx,1); btn.classList.remove('selected'); }
+  const sb = document.getElementById('start-btn');
+  if(selectedUnits.length > 0) {
+    const cnt = selectedUnits.reduce((a,u)=>a+VOCAB[u].length,0);
+    sb.disabled = false;
+    sb.textContent = `선택된 단어 ${cnt}개로 시작하기 →`;
+  } else {
+    sb.disabled = true;
+    sb.textContent = '강을 선택하세요';
+  }
+}
+
+function buildCards() {
+  const all = [];
+  selectedUnits.forEach(u => {
+    VOCAB[u].forEach(v => {
+      // word→meaning
+      all.push({type:'word', question:v.w, answer:v.m, unit:u});
+      // meaning→word
+      all.push({type:'meaning', question:v.m, answer:v.w, unit:u});
+      // synonym
+      if(v.syn) all.push({type:'syn', question:v.w, answer:v.syn.split(',')[0].trim(), hint:v.syn, unit:u});
+      // antonym
+      if(v.ant) all.push({type:'ant', question:v.w, answer:v.ant.split(',')[0].trim(), hint:v.ant, unit:u});
+    });
+  });
+  // shuffle
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
+  return all.slice(0, Math.min(all.length, 40));
+}
+
+function getWrongOptions(card) {
+  const pool = [];
+  UNIT_LABELS.forEach(u => VOCAB[u].forEach(v => {
+    if(card.type==='word') pool.push(v.m);
+    else if(card.type==='meaning') pool.push(v.w);
+    else if(card.type==='syn') { if(v.syn) pool.push(v.syn.split(',')[0].trim()); }
+    else if(card.type==='ant') { if(v.ant) pool.push(v.ant.split(',')[0].trim()); }
+  }));
+  const filtered = pool.filter(p=>p && p!==card.answer);
+  const shuffled = filtered.sort(()=>Math.random()-0.5);
+  return shuffled.slice(0,3);
+}
+
+function startVocabQuiz() {
+  quizCards = buildCards();
+  currentIdx = 0; correctCount = 0; answered = false;
+  document.getElementById('unit-select-area').style.display='none';
+  document.getElementById('quiz-area').style.display='block';
+  document.getElementById('score-area').style.display='none';
+  renderCard();
+}
+
+function renderCard() {
+  if(currentIdx >= quizCards.length) { showScore(); return; }
+  answered = false;
+  const card = quizCards[currentIdx];
+  const total = quizCards.length;
+  document.getElementById('progress-text').textContent = `${currentIdx+1} / ${total}`;
+  document.getElementById('progress-bar').style.width = `${((currentIdx)/total)*100}%`;
+
+  // badge
+  const badge = document.getElementById('card-badge');
+  if(card.type==='syn') { badge.textContent='(유) 유의어'; badge.className='card-type-badge badge-syn'; }
+  else if(card.type==='ant') { badge.textContent='(반) 반의어'; badge.className='card-type-badge badge-ant'; }
+  else if(card.type==='word') { badge.textContent='단어 → 뜻'; badge.className='card-type-badge badge-word'; }
+  else { badge.textContent='뜻 → 단어'; badge.className='card-type-badge badge-meaning'; }
+
+  document.getElementById('card-question').textContent = card.question;
+  document.getElementById('card-hint').textContent = card.type==='syn'?'유의어를 선택하세요':card.type==='ant'?'반의어를 선택하세요':'';
+
+  document.getElementById('result-msg-area').innerHTML='';
+  document.getElementById('next-btn').style.display='none';
+
+  // options
+  const wrongs = getWrongOptions(card);
+  const opts = [card.answer, ...wrongs].sort(()=>Math.random()-0.5);
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML='';
+  opts.forEach(o => {
+    const btn = document.createElement('button');
+    btn.className='option-btn';
+    btn.textContent = o;
+    btn.onclick = ()=>selectAnswer(o, card.answer, btn);
+    grid.appendChild(btn);
+  });
+}
+
+function selectAnswer(selected, correct, btn) {
+  if(answered) return;
+  answered = true;
+  const isCorrect = selected===correct;
+  if(isCorrect) correctCount++;
+
+  document.querySelectorAll('.option-btn').forEach(b => {
+    b.disabled=true;
+    if(b.textContent===correct) b.classList.add('correct');
+    else if(b===btn && !isCorrect) b.classList.add('wrong');
+  });
+
+  const msg = document.getElementById('result-msg-area');
+  msg.innerHTML = `<div class="result-msg ${isCorrect?'correct':'wrong'}">${isCorrect?'✅ 정답!':'❌ 오답 — 정답: '+correct}</div>`;
+  document.getElementById('next-btn').style.display='block';
+}
+
+function nextCard() { currentIdx++; renderCard(); }
+
+function showScore() {
+  document.getElementById('score-area').style.display='block';
+  const total = quizCards.length;
+  const pct = Math.round((correctCount/total)*100);
+  document.getElementById('score-num').textContent = `${pct}%`;
+  document.getElementById('score-total').textContent = `${correctCount} / ${total} 정답`;
+  document.getElementById('score-emoji').textContent = pct>=80?'🎉':pct>=60?'👍':'💪';
+  document.getElementById('score-label').textContent = pct>=80?'훌륭해요! 완벽에 가깝습니다':pct>=60?'잘했어요! 조금 더 복습해봐요':'다시 한번 도전해봐요!';
+  document.getElementById('progress-bar').style.width='100%';
+}
+
+function restartVocab() {
+  document.getElementById('score-area').style.display='none';
+  startVocabQuiz();
+}
+
+function resetVocab() {
+  selectedUnits=[];
+  document.querySelectorAll('.unit-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('unit-select-area').style.display='block';
+  document.getElementById('quiz-area').style.display='none';
+  const sb=document.getElementById('start-btn');
+  sb.disabled=true; sb.textContent='강을 선택하세요';
+}
+
+// ══════════════════════════════════
+// GRAMMAR CHECK
+// ══════════════════════════════════
+let gSelected = {};
+
+function selectGChoice(id, num) {
+  gSelected[id] = num;
+  document.querySelectorAll(`#${id}-choices .option-btn`).forEach(b=>{
+    b.classList.remove('correct','wrong');
+    if(b.textContent===num) b.style.borderColor='var(--blue)';
+    else b.style.borderColor='';
+  });
+}
+
+function checkGrammar(id, correctNum, correctForm) {
+  const input = document.getElementById(`${id}-input`).value.trim().toLowerCase();
+  const selNum = gSelected[id];
+  const reveal = document.getElementById(`${id}-reveal`);
+  const numOk = selNum === correctNum;
+  const formOk = input === correctForm.toLowerCase() || input.replace(/\s+/g,'') === correctForm.toLowerCase().replace(/\s+/g,'');
+  const ok = numOk && formOk;
+
+  // highlight choice buttons
+  document.querySelectorAll(`#${id}-choices .option-btn`).forEach(b=>{
+    if(b.textContent===correctNum) b.classList.add('correct');
+    else if(b.textContent===selNum && !numOk) b.classList.add('wrong');
+  });
+
+  document.getElementById(`${id}-input`).className = 'answer-input ' + (formOk?'correct':'wrong');
+  reveal.className = 'answer-reveal show ' + (ok?'correct':'wrong');
+  reveal.innerHTML = ok
+    ? `✅ 정답! 번호: <strong>${correctNum}</strong> → 올바른 형태: <strong>${correctForm}</strong>`
+    : `❌ 정답 번호: <strong>${correctNum}</strong> → 올바른 형태: <strong>${correctForm}</strong>`;
+}
+
+function checkGrammar3() {
+  const a = document.getElementById('g3a-input').value.trim().toLowerCase();
+  const b = document.getElementById('g3b-input').value.trim().toLowerCase();
+  const okA = a==='hinder', okB = b==='overlook';
+  document.getElementById('g3a-input').className='answer-input '+(okA?'correct':'wrong');
+  document.getElementById('g3b-input').className='answer-input '+(okB?'correct':'wrong');
+  const rev = document.getElementById('g3-reveal');
+  rev.className='answer-reveal show '+(okA&&okB?'correct':'wrong');
+  rev.innerHTML=(okA&&okB?'✅ 정답! ':'❌ ')+`(A): <strong>hinder</strong> (전문성이 창의성을 <em>저해</em>한다) / (B): <strong>overlook</strong> (너무 투자하면 명백한 것을 <em>간과</em>한다)`;
+}
+
+function checkGrammar4() {
+  const a=document.getElementById('g4a-input').value.trim().toLowerCase();
+  const b=document.getElementById('g4b-input').value.trim().toLowerCase();
+  const c=document.getElementById('g4c-input').value.trim().toLowerCase();
+  const okA=a==='force', okB=b==='which', okC=c==='holding';
+  document.getElementById('g4a-input').className='answer-input '+(okA?'correct':'wrong');
+  document.getElementById('g4b-input').className='answer-input '+(okB?'correct':'wrong');
+  document.getElementById('g4c-input').className='answer-input '+(okC?'correct':'wrong');
+  const rev=document.getElementById('g4-reveal');
+  rev.className='answer-reveal show '+((okA&&okB&&okC)?'correct':'wrong');
+  rev.innerHTML=((okA&&okB&&okC)?'✅ 정답! ':'❌ ')+`(A): <strong>force</strong> (used to+동사원형) / (B): <strong>which</strong> (계속적 용법 관계대명사) / (C): <strong>holding</strong> (while+분사구문)`;
+}
+
+// ══════════════════════════════════
+// FILL IN THE BLANK
+// ══════════════════════════════════
+function checkFill(idA, ansA, idB, ansB) {
+  const va = document.getElementById(idA).value.trim().toLowerCase();
+  const vb = document.getElementById(idB).value.trim().toLowerCase();
+  const okA = va===ansA.toLowerCase();
+  const okB = vb===ansB.toLowerCase();
+  document.getElementById(idA).className='blank-input '+(okA?'correct':'wrong');
+  document.getElementById(idB).className='blank-input '+(okB?'correct':'wrong');
+  // find reveal
+  const base = idA.replace('a','').replace(/\d/,'');
+  const num = idA.match(/\d/)[0];
+  const rev = document.getElementById(`f${num}-reveal`);
+  rev.className='answer-reveal show '+((okA&&okB)?'correct':'wrong');
+  rev.innerHTML=((okA&&okB)?'✅ 정답! ':'❌ ')+`(A): <strong>${ansA}</strong> / (B): <strong>${ansB}</strong>`;
+}
+
+function checkFill4() {
+  const a=document.getElementById('f4a').value.trim().toLowerCase();
+  const b=document.getElementById('f4b').value.trim().toLowerCase();
+  const c=document.getElementById('f4c').value.trim().toLowerCase();
+  const okA=a==='encouraged', okB=b==='founded', okC=c==='hired';
+  document.getElementById('f4a').className='answer-input '+(okA?'correct':'wrong');
+  document.getElementById('f4b').className='answer-input '+(okB?'correct':'wrong');
+  document.getElementById('f4c').className='answer-input '+(okC?'correct':'wrong');
+  const rev=document.getElementById('f4-reveal');
+  rev.className='answer-reveal show '+((okA&&okB&&okC)?'correct':'wrong');
+  rev.innerHTML=((okA&&okB&&okC)?'✅ 정답! ':'❌ ')+`(A): <strong>encouraged</strong> / (B): <strong>founded</strong> / (C): <strong>hired</strong>`;
+}
+
+// ══════════════════════════════════
+// ORDER (sentence arrangement)
+// ══════════════════════════════════
+let orderState = {};
+
+function movePiece(quizId, pieceId, el) {
+  if(!orderState[quizId]) orderState[quizId]=[];
+  const pool = document.getElementById(`${quizId}-pool`);
+  const ans = document.getElementById(`${quizId}-answer`);
+  if(el.parentNode === pool) {
+    // move to answer
+    orderState[quizId].push(pieceId);
+    el.classList.add('placed');
+    ans.appendChild(el);
+  } else {
+    // move back
+    orderState[quizId] = orderState[quizId].filter(x=>x!==pieceId);
+    el.classList.remove('placed');
+    pool.appendChild(el);
+  }
+}
+
+function resetOrder(quizId) {
+  orderState[quizId]=[];
+  const pool=document.getElementById(`${quizId}-pool`);
+  const ans=document.getElementById(`${quizId}-answer`);
+  Array.from(ans.children).forEach(el=>{el.classList.remove('placed');pool.appendChild(el);});
+  const rev=document.getElementById(`${quizId}-reveal`);
+  rev.className='answer-reveal'; rev.innerHTML='';
+}
+
+function checkOrder(quizId, correct) {
+  const state = orderState[quizId]||[];
+  if(state.length!==correct.length){
+    const rev=document.getElementById(`${quizId}-reveal`);
+    rev.className='answer-reveal show wrong';
+    rev.innerHTML=`❌ 모든 문장을 배열해주세요. (${state.length}/${correct.length})`;
+    return;
+  }
+  const ok = state.every((v,i)=>v===correct[i]);
+  const rev=document.getElementById(`${quizId}-reveal`);
+  rev.className='answer-reveal show '+(ok?'correct':'wrong');
+  rev.innerHTML=(ok?'✅ 정답! ':'❌ 오답 — ')+`정답 순서: <strong>${correct.join(' → ')}</strong>`;
+}
+
+function selectUnderline(el, id) {} // visual only
+</script>
+</body>
+</html>
